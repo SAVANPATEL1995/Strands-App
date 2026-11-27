@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strands Control</title>
+<script>
+  // ===== ONLY EDIT THESE THREE LINKS =====
+  var androidLink = "https://play.google.com/store/apps/details?id=se.strands.control";
+  var iosLink     = "https://apps.apple.com/us/app/strands-pxp/id6805766448";
+  var otherLink   = "https://strandseurope.com";
+  // =======================================
+
+  var ua = navigator.userAgent;
+  var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var iosReady = iosLink.indexOf("http") === 0;
+
+  if (isIOS && iosReady) {
+    location.replace(iosLink);
+  } else if (/android/i.test(ua)) {
+    location.replace(androidLink);
+  } else if (!isIOS) {
+    location.replace(otherLink);
+  }
+
+  // If nothing redirected (e.g. iPhone before the Apple link is added), show the links below
+  window.onload = function () {
+    document.getElementById("android").href = androidLink;
+    var ios = document.getElementById("ios");
+    if (iosReady) { ios.href = iosLink; } else { ios.style.display = "none"; }
+  };
+</script>
+</head>
+<body style="font-family: sans-serif; text-align: center; padding: 40px;">
+  <p>Strands Control</p>
+  <p><a id="android" href="https://play.google.com/store/apps/details?id=se.strands.control">Get it on Google Play</a></p>
+  <p><a id="ios" href="#">Download on the App Store</a></p>
+</body>
+</html>
